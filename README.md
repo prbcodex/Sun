@@ -1,16 +1,19 @@
 # Sun 🌻
 
-A full-screen golden sunflower dedication for **Arpita**.
+A sunflower version of the **Flower** gift page, retaining its dark minimal layout, layered bloom motion, wind strokes, floating glints, and 12 independent dew drops.
 
-## Visuals and motion
-- Four layered golden sunflower blooms with detailed seed centres, leaves and stems.
-- Slow, independent botanical sway with a soft bloom movement.
-- Fine wind strokes, drifting pollen and glass-like dew highlights.
-- Firework rockets launch from the bottom, climb with glowing trails, then burst high in the background into gold, pink and warm-white sparks.
-- Tap anywhere in the scene to trigger an additional burst.
+## Design carried over from Flower
+- Same three-row full-screen composition: dedication, flower stage, and closing message.
+- Same handwritten recipient heading style, ornaments, and subtle typography.
+- Same paired artwork layers: a full bouquet image plus a masked bloom layer with its own gentle sway.
+- Same plant sway, wind strokes, floating glints, and individually timed water drops.
 
-## Run locally
-Open `index.html` in a browser, or serve this folder with any static web server.
+## Sunflower and fireworks
+The rose artwork is replaced with a transparent golden sunflower bouquet. Rockets launch from the bottom edge, travel visibly upward with glowing trails, and explode near the top into gold, amber, pink and warm-white particles. Tap the scene for an extra burst.
 
-## Deploy
+## Personalization
+The recipient name is fixed as **Arpita**.
+
+## Publish
 GitHub Pages is configured through `.github/workflows/deploy.yml`.
+The floral image is loaded from the Rawpixel PNG asset URL embedded in `index.html`.
