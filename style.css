@@ -1,32 +1,287 @@
-:root{color-scheme:dark;--gold:#f5c76b;--gold-light:#ffedb4;--cream:#fff2d9;font-family:"DM Sans",system-ui,sans-serif}
-*{box-sizing:border-box}html,body{width:100%;min-width:320px;height:100%;margin:0;background:#000}
-body{min-height:100svh;overflow:hidden;color:var(--cream);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.sun-scene{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(112px,18svh) minmax(0,1fr) minmax(58px,9svh);width:100%;height:100svh;min-height:560px;overflow:hidden;padding:max(12px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom));background:radial-gradient(ellipse 58% 48% at 50% 48%,rgba(79,65,20,.12),transparent 72%),#000}
-.fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.greeting{position:relative;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2px 16px 0}
-.greeting__ornament{display:flex;align-items:center;justify-content:center;gap:12px;height:13px;color:rgba(246,205,117,.8)}.greeting__ornament span{width:32px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,183,92,.65))}.greeting__ornament span:last-child{transform:scaleX(-1)}.greeting__ornament i{font-family:Georgia,serif;font-size:15px;font-style:normal;line-height:1}
-.greeting__eyebrow{margin:7px 0 -5px;color:rgba(255,234,191,.72);font-size:8px;font-weight:500;letter-spacing:.43em;text-indent:.43em}
-h1{margin:0;color:var(--gold-light);font-family:"Allura","Brush Script MT",cursive;font-size:clamp(55px,13vw,88px);font-weight:400;line-height:.98;letter-spacing:.015em;text-shadow:0 0 9px rgba(255,220,131,.52),0 0 28px rgba(222,151,55,.37);animation:name-glow 4.8s ease-in-out infinite}
-.greeting__underline{width:min(70vw,270px);display:flex;justify-content:center;align-items:center;gap:9px;margin-top:4px;color:#e9bd64;opacity:.78}.greeting__underline span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(237,188,98,.7))}.greeting__underline span:last-child{transform:scaleX(-1)}.greeting__underline b{font-size:7px;font-weight:400}
-.bouquet-stage{position:relative;z-index:2;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;background:transparent}
-.sun-glow{position:absolute;z-index:-1;width:min(80vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(224,154,42,.12),transparent 70%);filter:blur(30px);animation:sun-pulse 6.5s ease-in-out infinite}
-.sunflower-plant{position:relative;z-index:2;width:min(96vw,580px);height:auto;aspect-ratio:7/10;max-height:100%;display:flex;align-items:center;justify-content:center;transform-origin:50% 88%;animation:plant-sway 6.8s ease-in-out infinite;will-change:transform}
-.sunflowers{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-select:none;pointer-events:none;filter:contrast(1.07) saturate(1.12) drop-shadow(0 16px 22px rgba(0,0,0,.4))}
-.sunflower-bloom-motion{opacity:.56;filter:brightness(1.12) saturate(1.12) drop-shadow(0 0 8px rgba(255,199,76,.12));transform-origin:50% 29%;mask-image:radial-gradient(ellipse 49% 33% at 48% 26%,#000 58%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 49% 33% at 48% 26%,#000 58%,transparent 100%);animation:bloom-sway 5.6s ease-in-out infinite}
-.wind{position:absolute;z-index:1;left:50%;height:1px;border-radius:50%;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent,rgba(225,220,193,.24),transparent);filter:blur(.4px);animation:wind-drift 9s ease-in-out infinite}
-.wind-a{top:31%;width:min(76vw,440px);opacity:.7}.wind-b{top:43%;width:min(88vw,510px);animation-delay:-3s;opacity:.44}.wind-c{top:57%;width:min(65vw,380px);animation-delay:-6s;opacity:.35}
-.dew-layer{position:absolute;inset:0;z-index:4;pointer-events:none}.dew-layer i{position:absolute;width:7px;height:10px;border-radius:52% 48% 58% 42%;background:radial-gradient(ellipse at 30% 24%,#fff 0 6%,rgba(235,249,255,.9) 18%,rgba(121,179,194,.5) 48%,rgba(255,255,255,.08) 76%,transparent);box-shadow:inset 1px 1px 2px rgba(255,255,255,.8),0 0 7px rgba(225,244,255,.32);animation:dew-float 7s ease-in-out infinite}
-.dew-layer i:nth-child(1){left:31%;top:22%;animation-delay:-1s}.dew-layer i:nth-child(2){left:59%;top:16%;width:9px;height:13px;animation-delay:-4s}.dew-layer i:nth-child(3){left:75%;top:34%;animation-delay:-2s}.dew-layer i:nth-child(4){left:44%;top:45%;width:8px;height:12px;animation-delay:-5s}.dew-layer i:nth-child(5){left:26%;top:62%;animation-delay:-3s}.dew-layer i:nth-child(6){left:68%;top:70%;animation-delay:-4.5s}.dew-layer i:nth-child(7){left:53%;top:82%;animation-delay:-2.7s}.dew-layer i:nth-child(8){left:84%;top:50%;animation-delay:-5.5s}
-.pollen{position:absolute;z-index:3;width:3px;height:3px;border-radius:50%;background:#ffe7a1;box-shadow:0 0 9px 2px rgba(255,201,91,.45);animation:pollen-drift 8s ease-in-out infinite}.pollen-a{left:18%;top:38%}.pollen-b{right:17%;top:64%;animation-delay:-4s}
-.footer-note{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:0 14px;color:rgba(246,226,188,.7)}.footer-note__line{width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(242,199,119,.7),transparent)}.footer-note p{margin:2px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(14px,3.5vw,17px);font-style:italic;letter-spacing:.03em}.footer-note__heart{color:rgba(255,201,105,.86);font-size:13px}
-@keyframes plant-sway{0%,100%{transform:rotate(-.65deg) translateY(0)}50%{transform:rotate(.75deg) translateY(-2px)}}
-@keyframes bloom-sway{0%,100%{transform:rotate(-.35deg) scale(1)}50%{transform:rotate(1.1deg) scale(1.012)}}
-@keyframes wind-drift{0%,100%{margin-left:-9px;opacity:.14}50%{margin-left:12px;opacity:.38}}
-@keyframes dew-float{0%,100%{opacity:.12;transform:translate3d(0,0,0) scale(.8)}18%,62%{opacity:.92}50%{transform:translate3d(3px,9px,0) scale(1.06)}85%{opacity:.2;transform:translate3d(5px,17px,0) scale(.85)}}
-@keyframes pollen-drift{0%,100%{transform:translate(0,0);opacity:.12}50%{transform:translate(7px,-13px);opacity:.8}}
-@keyframes sun-pulse{0%,100%{transform:scale(.92);opacity:.68}50%{transform:scale(1.08);opacity:1}}
-@keyframes name-glow{0%,100%{filter:brightness(.96)}50%{filter:brightness(1.13)}}
-@media(max-width:390px){.sun-scene{grid-template-rows:minmax(100px,17svh) minmax(0,1fr) minmax(55px,8svh)}.sunflower-plant{width:min(98vw,560px)}.greeting__eyebrow{letter-spacing:.34em}}
-@media(min-width:700px){.sun-scene{max-width:620px;margin:0 auto}.sunflower-plant{width:min(74vw,560px)}}
-@media(max-height:650px){.sun-scene{min-height:0;grid-template-rows:100px minmax(0,1fr) 55px}.sunflower-plant{height:63svh;width:auto;max-width:95vw}}
-@media(prefers-reduced-motion:reduce){.sunflower-plant,.sunflower-bloom-motion,.wind,.pollen,.dew-layer i,.sun-glow,h1{animation:none!important}}
+:root {
+  color-scheme: dark;
+  --black: #020102;
+  --sun-gold: #f1c66a;
+  --sun-light: #ffedb4;
+  --muted: rgba(242, 224, 210, .58);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  width: 100%; min-width: 320px; height: 100%; margin: 0;
+  background: var(--black);
+}
+body {
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--muted);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.gift {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(110px, 16%) minmax(0, 1fr) minmax(78px, 11%);
+  width: 100%;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 52% at 50% 48%, rgba(116, 76, 12, .12), transparent 72%),
+    #020102;
+}
+.fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dedication {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 16px 0;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0 0 2px;
+  color: rgba(255, 235, 194, .58);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .38em;
+}
+.name-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(88vw, 430px);
+}
+.ornament {
+  flex: 0 0 auto;
+  color: rgba(240, 196, 104, .8);
+  font-size: 16px;
+  line-height: 1;
+}
+.name-line h1 {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 0 2px 4px;
+  border-bottom: 1px solid rgba(235, 190, 99, .24);
+  color: var(--sun-light);
+  font-family: "Allura", "Brush Script MT", cursive;
+  font-size: clamp(40px, 10vw, 56px);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(255, 222, 144, .24);
+  animation: nameGlow 4.8s ease-in-out infinite;
+}
+.sunflower-stage {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+.sunflower-aura {
+  position: absolute;
+  z-index: 0;
+  left: 50%; top: 40%;
+  width: min(78vw, 420px);
+  height: min(78vw, 420px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(204, 144, 37, .16), rgba(113, 65, 12, .06) 44%, transparent 70%);
+  filter: blur(30px);
+}
+.sunflower-plant {
+  position: relative;
+  z-index: 3;
+  width: min(96vw, 580px);
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 86%;
+  animation: plantSway 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+.sunflower-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  filter: contrast(1.08) saturate(1.1) drop-shadow(0 20px 24px rgba(10, 7, 0, .42));
+}
+.sunflower-bloom-motion {
+  opacity: .56;
+  filter: brightness(1.12) saturate(1.12) drop-shadow(0 0 8px rgba(238, 180, 69, .16));
+  transform-origin: 50% 30%;
+  mask-image: radial-gradient(ellipse 72% 42% at 48% 31%, #000 58%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 42% at 48% 31%, #000 58%, transparent 100%);
+  animation: bloomSway 5.6s ease-in-out infinite;
+}
+.wind {
+  position: absolute;
+  z-index: 2;
+  width: min(86vw, 520px);
+  height: 1px;
+  left: 50%;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(204, 185, 145, .25), transparent);
+  filter: blur(.4px);
+  animation: windDrift 9s ease-in-out infinite;
+}
+.wind-a { top: 31%; width: min(76vw, 440px); opacity: .7; }
+.wind-b { top: 40%; width: min(88vw, 510px); animation-delay: -3s; opacity: .44; }
+.wind-c { top: 55%; width: min(65vw, 380px); animation-delay: -6s; opacity: .35; }
+.floating-glint {
+  position: absolute;
+  z-index: 4;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 225, 158, .88);
+  box-shadow: 0 0 10px 2px rgba(239, 177, 73, .34);
+  animation: glintFloat 7s ease-in-out infinite;
+}
+.glint-a { left: 19%; top: 40%; }
+.glint-b { right: 18%; top: 62%; animation-delay: -3.5s; }
+.ending {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px max(9px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+.divider {
+  width: 34px; height: 1px; margin-bottom: 8px;
+  background: linear-gradient(90deg, transparent, rgba(231, 186, 96, .72), transparent);
+}
+.ending p {
+  margin: 0;
+  color: rgba(255, 237, 206, .68);
+  font-family: "Allura", "Brush Script MT", cursive;
+  font-size: clamp(23px, 6.2vw, 31px);
+  letter-spacing: .01em;
+}
+.heart { margin-top: 0; color: rgba(240, 190, 91, .68); font-size: 9px; }
+
+/* Dew keeps the same placement and independent motion as the Flower project. */
+.dew-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.dew-drop {
+  --travel: 7s;
+  --delay: 0s;
+  position: absolute;
+  width: 9px;
+  height: 13px;
+  border-radius: 52% 48% 58% 42% / 58% 55% 45% 42%;
+  opacity: .15;
+  background:
+    radial-gradient(ellipse at 30% 24%, rgba(255,255,255,.98) 0 5%, rgba(255,250,222,.92) 9%, rgba(240,220,171,.76) 17%, rgba(183,145,84,.42) 38%, rgba(255,248,222,.9) 49%, rgba(165,129,75,.24) 67%, rgba(255,246,215,.06) 82%, transparent 100%);
+  box-shadow:
+    inset 1px 1px 2px rgba(255,255,255,.82),
+    inset -1px -2px 2px rgba(45,31,13,.55),
+    0 0 7px rgba(245,220,165,.32);
+  transform: rotate(-12deg);
+  animation: dropletTravel var(--travel) ease-in-out var(--delay) infinite;
+  will-change: transform, opacity;
+}
+.dew-drop::before {
+  content: "";
+  position: absolute;
+  top: 17%; left: 22%;
+  width: 23%; height: 19%;
+  border-radius: 50%;
+  background: rgba(255,255,255,.94);
+  filter: blur(.25px);
+  box-shadow: 0 0 3px rgba(255,255,255,.55);
+}
+.dew-drop::after {
+  content: "";
+  position: absolute;
+  top: -7px; left: 47%;
+  width: 1px; height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(transparent, rgba(255,246,220,.56), transparent);
+  opacity: .6;
+}
+.drop-a { left: 34%; top: 20%; --travel: 6.2s; --delay: -1.2s; width: 8px; height: 12px; }
+.drop-b { left: 59%; top: 16%; --travel: 7.4s; --delay: -4.2s; width: 11px; height: 15px; }
+.drop-c { left: 72%; top: 31%; --travel: 6.8s; --delay: -2.5s; width: 7px; height: 10px; }
+.drop-d { left: 46%; top: 39%; --travel: 8.1s; --delay: -5.3s; width: 10px; height: 14px; }
+.drop-e { left: 78%; top: 47%; --travel: 7s; --delay: -3.7s; width: 9px; height: 12px; }
+.drop-f { left: 28%; top: 61%; --travel: 8.6s; --delay: -1.8s; width: 8px; height: 11px; }
+.drop-g { left: 54%; top: 57%; --travel: 6.5s; --delay: -4.8s; width: 12px; height: 16px; }
+.drop-h { left: 67%; top: 72%; --travel: 8.2s; --delay: -2s; width: 7px; height: 10px; }
+.drop-i { left: 40%; top: 77%; --travel: 7.7s; --delay: -6s; width: 8px; height: 11px; }
+.drop-j { left: 84%; top: 25%; --travel: 9s; --delay: -3s; width: 6px; height: 9px; }
+.drop-k { left: 18%; top: 44%; --travel: 8.4s; --delay: -5.8s; width: 7px; height: 10px; }
+.drop-l { left: 61%; top: 86%; --travel: 6.9s; --delay: -2.9s; width: 6px; height: 9px; }
+
+@keyframes plantSway {
+  0%, 100% { transform: rotate(-.65deg) translateY(0); }
+  50% { transform: rotate(.75deg) translateY(-2px); }
+}
+@keyframes bloomSway {
+  0%, 100% { transform: rotate(-.35deg) scale(1); }
+  50% { transform: rotate(1.1deg) scale(1.012); }
+}
+@keyframes windDrift {
+  0%, 100% { margin-left: -9px; opacity: .14; }
+  50% { margin-left: 12px; opacity: .38; }
+}
+@keyframes glintFloat {
+  0%, 100% { transform: translate3d(0,0,0); opacity: .15; }
+  50% { transform: translate3d(5px,-11px,0); opacity: .7; }
+}
+@keyframes dropletTravel {
+  0% { opacity: .08; transform: translate3d(0,0,0) rotate(-12deg) scale(.78); }
+  17% { opacity: .96; transform: translate3d(1px,1px,0) rotate(-8deg) scale(1); }
+  58% { opacity: .92; transform: translate3d(3px,10px,0) rotate(-2deg) scale(1.05); }
+  82% { opacity: .32; transform: translate3d(5px,17px,0) rotate(4deg) scale(.92); }
+  100% { opacity: 0; transform: translate3d(6px,22px,0) rotate(8deg) scale(.74); }
+}
+@keyframes nameGlow {
+  0%,100% { filter: brightness(.96); }
+  50% { filter: brightness(1.13); }
+}
+
+@media (min-width:700px) {
+  .gift { max-width: 760px; margin: 0 auto; }
+  .sunflower-plant { width: min(96vw,580px); }
+}
+@media (max-height:650px) {
+  .gift { min-height: 0; grid-template-rows: 88px minmax(0,1fr) 65px; }
+  .sunflower-plant { width: min(94vw,520px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sunflower-plant,.sunflower-bloom-motion,.wind,.floating-glint,.dew-drop { animation:none !important; }
+}
