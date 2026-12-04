@@ -1,16 +1,192 @@
 (() => {
-  const canvas = document.getElementById('fireworks');
-  const scene = document.getElementById('scene');
-  const ctx = canvas.getContext('2d', { alpha: true });
-  const colors = ['#ffd36f','#ffb84d','#ffe9b3','#f5a36e','#f2a8bd','#fff7dc'];
-  let w=0,h=0,dpr=1,raf=0,last=0,nextLaunch=0,rockets=[],sparks=[];
-  const rand=(a,b)=>a+Math.random()*(b-a), choose=a=>a[Math.floor(Math.random()*a.length)];
-  function resize(){const r=scene.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);}
-  function launch(x=rand(w*.12,w*.88)){rockets.push({x,y:h+8,target:rand(h*.075,h*.24),vy:rand(7.2,10.5),color:choose(colors),trail:[],phase:rand(0,6.28)});}
-  function burst(x,y,color){const count=Math.floor(rand(76,112)),phase=rand(0,Math.PI*2);for(let i=0;i<count;i++){const a=phase+Math.PI*2*i/count+rand(-.035,.035),v=rand(1.25,4.15);sparks.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,drag:rand(.982,.991),gravity:rand(.018,.035),life:rand(52,90),size:rand(.7,1.65),color:Math.random()<.16?'#fff7dc':color,twinkle:Math.random()<.35});}for(let i=0;i<34;i++){const a=phase+Math.PI*2*i/34,v=rand(1,2.1);sparks.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,drag:.986,gravity:.022,life:rand(34,55),size:rand(.45,.9),color:'#fff1c4',twinkle:true});}}
-  function drawRocket(r,now){r.trail.push({x:r.x,y:r.y});if(r.trail.length>16)r.trail.shift();for(let i=1;i<r.trail.length;i++){const a=i/r.trail.length;ctx.globalAlpha=a*.55;ctx.strokeStyle=r.color;ctx.lineWidth=1.7*a;ctx.shadowColor=r.color;ctx.shadowBlur=9;ctx.beginPath();ctx.moveTo(r.trail[i-1].x,r.trail[i-1].y);ctx.lineTo(r.trail[i].x,r.trail[i].y);ctx.stroke();}ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.beginPath();ctx.arc(r.x,r.y,2.1+Math.sin(now*.035+r.phase)*.45,0,Math.PI*2);ctx.fillStyle='#fff9e8';ctx.shadowColor=r.color;ctx.shadowBlur=16;ctx.fill();ctx.shadowBlur=0;}
-  function frame(now){if(!last)last=now;const dt=Math.min(2.2,(now-last)/16.667||1);last=now;ctx.clearRect(0,0,w,h);if(now>=nextLaunch){launch();if(Math.random()<.32)launch(rand(w*.15,w*.85));nextLaunch=now+rand(850,1450);}for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=r.vy*dt;drawRocket(r,now);if(r.y<=r.target){burst(r.x,r.y,r.color);rockets.splice(i,1);}}for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity*dt;p.life-=dt;if(p.life<=0){sparks.splice(i,1);continue;}ctx.globalAlpha=Math.min(1,p.life/18)*(p.twinkle?.65+.35*Math.sin(now*.04+p.x):1);ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.shadowColor=p.color;ctx.shadowBlur=p.twinkle?10:5;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.beginPath();ctx.arc(p.x,p.y,p.size*.55,0,Math.PI*2);ctx.fillStyle=p.color;ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1;}raf=requestAnimationFrame(frame);}
-  function start(){if(!raf){last=0;raf=requestAnimationFrame(frame);}}function stop(){if(raf)cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,w,h);}
-  resize();start();addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
-  scene.addEventListener('pointerdown',e=>{const r=scene.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top,choose(colors));start();});
+  const canvas = document.getElementById("fireworks");
+  const scene = document.getElementById("gift");
+  if (!canvas || !scene) return;
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+
+  const palette = ["#ffd36f", "#ffb84d", "#ffe9b3", "#f5a36e", "#f2a8bd", "#fff7dc"];
+  let width = 0, height = 0, dpr = 1;
+  let raf = 0, lastTime = 0, nextLaunch = 0;
+  const rockets = [];
+  const sparks = [];
+  const random = (min, max) => min + Math.random() * (max - min);
+  const pick = (values) => values[Math.floor(Math.random() * values.length)];
+
+  function resize() {
+    const rect = scene.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // A visible rocket rises from the bottom, leaving a bright moving tail.
+  function launch(x = random(width * .09, width * .91)) {
+    rockets.push({
+      x, y: height + 12,
+      targetY: random(height * .075, height * .23),
+      speed: random(5.7, 7.8),
+      color: pick(palette),
+      trail: [],
+      phase: random(0, Math.PI * 2)
+    });
+  }
+
+  function burst(x, y, color) {
+    const count = Math.floor(random(82, 118));
+    const rotation = random(0, Math.PI * 2);
+    for (let i = 0; i < count; i++) {
+      const angle = rotation + Math.PI * 2 * i / count + random(-.035, .035);
+      const velocity = random(1.25, 4.35);
+      sparks.push({
+        x, y, previousX: x, previousY: y,
+        vx: Math.cos(angle) * velocity,
+        vy: Math.sin(angle) * velocity,
+        drag: random(.982, .991),
+        gravity: random(.018, .035),
+        life: random(54, 94),
+        maxLife: 94,
+        size: random(.7, 1.65),
+        color: Math.random() < .18 ? "#fff7dc" : color,
+        twinkle: Math.random() < .42
+      });
+    }
+    // A smaller inner ring gives each firework a bright, crisp centre.
+    for (let i = 0; i < 30; i++) {
+      const angle = rotation + Math.PI * 2 * i / 30;
+      const velocity = random(1.0, 2.0);
+      sparks.push({
+        x, y, previousX: x, previousY: y,
+        vx: Math.cos(angle) * velocity,
+        vy: Math.sin(angle) * velocity,
+        drag: .986, gravity: .022,
+        life: random(30, 50), maxLife: 50,
+        size: random(.45, .95), color: "#fff1c4", twinkle: true
+      });
+    }
+  }
+
+  function drawRocket(rocket, now) {
+    rocket.trail.push({ x: rocket.x, y: rocket.y });
+    if (rocket.trail.length > 18) rocket.trail.shift();
+
+    ctx.save();
+    ctx.lineCap = "round";
+    for (let i = 1; i < rocket.trail.length; i++) {
+      const intensity = i / rocket.trail.length;
+      ctx.globalAlpha = intensity * .6;
+      ctx.strokeStyle = rocket.color;
+      ctx.lineWidth = 1.9 * intensity;
+      ctx.shadowColor = rocket.color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.moveTo(rocket.trail[i - 1].x, rocket.trail[i - 1].y);
+      ctx.lineTo(rocket.trail[i].x, rocket.trail[i].y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(rocket.x, rocket.y, 2 + Math.sin(now * .035 + rocket.phase) * .45, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff9e8";
+    ctx.shadowColor = rocket.color;
+    ctx.shadowBlur = 17;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSparks(now, delta) {
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const particle = sparks[i];
+      particle.previousX = particle.x;
+      particle.previousY = particle.y;
+      particle.x += particle.vx * delta;
+      particle.y += particle.vy * delta;
+      particle.vx *= particle.drag;
+      particle.vy = particle.vy * particle.drag + particle.gravity * delta;
+      particle.life -= delta;
+      if (particle.life <= 0) {
+        sparks.splice(i, 1);
+        continue;
+      }
+
+      const fade = Math.min(1, particle.life / 18);
+      const flicker = particle.twinkle ? .68 + .32 * Math.sin(now * .04 + particle.x) : 1;
+      ctx.globalAlpha = fade * flicker;
+      ctx.strokeStyle = particle.color;
+      ctx.lineWidth = particle.size;
+      ctx.shadowColor = particle.color;
+      ctx.shadowBlur = particle.twinkle ? 11 : 5;
+      ctx.beginPath();
+      ctx.moveTo(particle.previousX, particle.previousY);
+      ctx.lineTo(particle.x, particle.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(particle.x, particle.y, particle.size * .55, 0, Math.PI * 2);
+      ctx.fillStyle = particle.color;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function frame(now) {
+    if (!lastTime) lastTime = now;
+    const delta = Math.min(2.2, (now - lastTime) / 16.667 || 1);
+    lastTime = now;
+    ctx.clearRect(0, 0, width, height);
+
+    if (now >= nextLaunch) {
+      launch();
+      if (Math.random() < .26) launch(random(width * .15, width * .85));
+      nextLaunch = now + random(1100, 1750);
+    }
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const rocket = rockets[i];
+      rocket.y -= rocket.speed * delta;
+      drawRocket(rocket, now);
+      if (rocket.y <= rocket.targetY) {
+        burst(rocket.x, rocket.y, rocket.color);
+        rockets.splice(i, 1);
+      }
+    }
+
+    drawSparks(now, delta);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (!raf && !document.hidden) {
+      lastTime = 0;
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    ctx.clearRect(0, 0, width, height);
+  }
+
+  resize();
+  start();
+  window.addEventListener("resize", resize, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  // Tap anywhere to add a one-off burst without interrupting the automatic launches.
+  scene.addEventListener("pointerdown", (event) => {
+    const rect = scene.getBoundingClientRect();
+    burst(event.clientX - rect.left, event.clientY - rect.top, pick(palette));
+    start();
+  });
 })();
